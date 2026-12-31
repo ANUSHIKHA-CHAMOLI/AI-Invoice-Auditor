@@ -511,10 +511,10 @@ installed by pip into a clean Python 3.11 environment:
   ## Application Screenshots
 
 ### Dashboard
-![AI Invoice Auditor Dashboard](assets/dashboard.png)
+![AI Invoice Auditor Dashboard](assets/1.png)
 
 ### Invoice Upload
-![Invoice Upload](assets/invoice-upload.png)
+![Invoice Upload](assets/2.png)
 
 ### Processing Results
-![Invoice Processing Results](assets/processing-results.png)
+![Invoice Processing Results](assets/3.png)
