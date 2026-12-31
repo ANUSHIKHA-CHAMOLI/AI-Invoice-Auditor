@@ -1,0 +1,71 @@
+# Prompt templates. Placeholders use $name syntax (Python string.Template),
+# so JSON braces in the text need no escaping.
+# Mounted read-only at /app/prompts/prompts.yaml.
+
+translate: |
+  Translate the following invoice text from $source_language to English.
+
+  Rules:
+  - Keep every number, date, currency symbol, code and separator exactly as written.
+  - Keep one output line per input line.
+  - Return only JSON with two keys:
+    "translation": the English text,
+    "confidence": a number from 0 to 1 for how certain you are the translation is accurate.
+
+  Invoice text:
+  <<<
+  $text
+  >>>
+
+report_summary: |
+  Write a summary of at most three sentences for an auditor, based only on these findings.
+  State the recommendation and the main reasons. Do not use bullet points.
+
+  Invoice: $invoice_number from $vendor_name (PO $po_number), total $total_amount $currency
+  Recommendation: $recommendation
+  Validation status: $validation_status
+  Findings:
+  $findings
+
+match_line: |
+  An invoice line has no item code. Decide which purchase-order line it refers to.
+
+  Invoice line description: "$description" (quantity $quantity, unit price $unit_price)
+
+  Purchase-order lines:
+  $po_lines
+
+  Return only JSON: {"line_number": <the matching PO line number, or null if none clearly matches>}
+
+rag_answer: |
+  Answer the question using only the context below. If the context does not contain the
+  answer, reply that the processed invoices do not contain that information.
+  Keep the answer concise and cite invoice numbers where relevant.
+
+  Context:
+  $context
+
+  Question: $question
+
+rag_judge: |
+  Evaluate the answer with the RAG triad. Score each from 0 to 1.
+  - answer_relevance: does the answer address the question?
+  - groundedness: is every claim in the answer supported by the context?
+  - context_relevance: is the retrieved context relevant to the question?
+
+  Question: $question
+
+  Context:
+  $context
+
+  Answer:
+  $answer
+
+  Return only JSON:
+  {"answer_relevance": <0-1>, "groundedness": <0-1>, "context_relevance": <0-1>, "feedback": "<one sentence on what is missing>"}
+
+rag_rewrite: |
+  The previous search did not find good enough evidence.
+  Original question: $question
+  Evaluator feedback: $feedback
+  Write one improved search query.

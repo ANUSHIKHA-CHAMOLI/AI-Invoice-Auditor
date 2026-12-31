@@ -1,0 +1,28 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+incoming/*
+!incoming/.gitkeep
+reports/
+*.log
+.ruff_cache/
+.DS_Store
+outputs/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local uploaded invoices
+data/uploads/*

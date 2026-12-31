@@ -1,0 +1,6 @@
+# Build context for Dockerfile.erp (the repository root). BuildKit reads <Dockerfile>.dockerignore.
+# Allow-list: everything else, including .env, never reaches the build.
+*
+!requirements.txt
+!constraints.txt
+!backend/erp.py

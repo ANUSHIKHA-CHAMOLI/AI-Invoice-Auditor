@@ -1,0 +1,7 @@
+# Build context for the agent image (the repository root). BuildKit reads <Dockerfile>.dockerignore.
+# Allow-list: everything else, including .env, never reaches the build.
+*
+!requirements.txt
+!constraints.txt
+!backend/*.py
+backend/erp.py

@@ -1,0 +1,7 @@
+# Build context for the dashboard image (the repository root). BuildKit reads <Dockerfile>.dockerignore.
+# Allow-list: everything else, including .env, never reaches the build.
+*
+!requirements.txt
+!constraints.txt
+!frontend/app.py
+!frontend/.streamlit/config.toml

@@ -1,0 +1,8 @@
+# pip constraints applied together with the provided requirements.txt (which is used unchanged):
+#   pip install -r requirements.txt -c constraints.txt
+#
+# On Python 3.11, langchain-aws caps NumPy below 2, while the newest pyarrow (pulled in by
+# ragas -> datasets) needs NumPy 2 at run time without declaring it, so `import ragas`
+# fails with "pyarrow requires NumPy 2.0 or newer". pyarrow 22 is the newest release that
+# works with NumPy 1.26. Remove this line if the base image moves to Python 3.12+.
+pyarrow<23
