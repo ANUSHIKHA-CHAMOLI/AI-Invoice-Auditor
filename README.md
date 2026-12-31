@@ -505,3 +505,16 @@ installed by pip into a clean Python 3.11 environment:
   an invoice page shows a "Page not found" notice and then loads the right page; later visits
   do not. The page is served at `/invoice-detail` because `/invoice` lost the stylesheet when
   opened directly; neither root cause was established.
+
+
+
+  ## Application Screenshots
+
+### Dashboard
+![AI Invoice Auditor Dashboard](assets/dashboard.png)
+
+### Invoice Upload
+![Invoice Upload](assets/invoice-upload.png)
+
+### Processing Results
+![Invoice Processing Results](assets/processing-results.png)
